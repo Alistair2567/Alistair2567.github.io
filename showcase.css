@@ -340,7 +340,7 @@ dialog::backdrop{background:rgba(2,6,12,.89);backdrop-filter:blur(13px)}
   .site-foot .wrap{display:grid;grid-template-columns:1fr auto;gap:13px}
   .site-foot a:first-child{grid-column:1/-1}
 }
-@media(min-width:421px) and (max-width:760px) and (max-height:920px),(max-width:420px) and (max-height:830px){
+@media(min-width:421px) and (max-width:760px) and (max-height:920px),(max-width:420px) and (max-height:868px){
   .exhibit{--card-h:clamp(109px,17.5svh,165px);--room:20px}
   .scene-copy{padding-top:35.5svh;padding-bottom:3svh}
   .game-title{margin-block:10px 14px}
@@ -455,3 +455,6 @@ dialog::backdrop{background:rgba(2,6,12,.89);backdrop-filter:blur(13px)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .glints{display:none}
 }
+
+#analysis-project + .hud-strip{margin-top:0;border-top:0}
+.synopsis{text-wrap:balance}

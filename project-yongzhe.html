@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="骑士在眼前消失，下一剑却从背后斩来。转身格挡，抓住那 0.2 秒反手处决。">
+  <meta name="description" content="以火、冰、雷为核心的横版动作游戏。战斗中可切换元素，精准格挡后接处决，攒满怒气后变身。">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#090f19">
   <title>三相之刃 · 2D 横版动作｜付胤铭</title>
@@ -49,66 +49,59 @@
         <h1>三相之刃</h1>
         <div class="translated" lang="en"><i></i>Triad Blade<i></i></div>
       </div>
-      <p class="synopsis">骑士在眼前消失，下一剑却从背后斩来。<br>转身格挡，抓住那 0.2 秒反手处决。</p>
+      <p class="synopsis">我的本科毕业设计。玩家可以用三种元素对付沿途的敌人，也要靠它们跨过水面、打开矿闸，最后挑战守誓骑士。</p>
       <div class="hero-actions"><a class="cta primary" data-watch="blade" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/hero_gameplay.mp4" aria-label="播放《三相之刃》实机演示，33 秒"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>播放演示<span class="duration">00:33</span></a><a class="cta ghost" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/assets/docs/triad-blade-combat-design.pdf" target="_blank" rel="noopener noreferrer">战斗策划案<svg class="icon" aria-hidden="true"><use href="#i-ext"></use></svg></a></div></div>
-    </section><nav class="anchor-nav" aria-label="项目页目录"><div class="shell"><a href="#overview">项目概览</a><a href="#role">负责内容</a><a href="#case-elements">三元素</a><a href="#case-parry">格挡与处决</a><a href="#case-transform">怒气变身</a><a href="#supporting">辅助机制</a><a href="#boss">Boss 战斗设计</a></div><a class="jump-play" data-watch="blade" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/hero_gameplay.mp4" aria-label="播放《三相之刃》实机演示"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>播放演示</span></a></nav>
-
-<section class="section" id="overview"><div class="shell split"><div class="overview-copy"><p class="eyebrow">项目概览</p><h2>读招、元素与资源的取舍</h2><p>以三元素、精准格挡与处决、蓄力和怒气变身组织战斗循环，通过成长分支与 Boss 遭遇呈现不同的元素选择、读招和资源投入。</p></div><ul class="facts"><li><span>元素</span><strong>火 / 冰 / 雷</strong></li><li><span>成长</span><strong>元素 / 处决 / 变身</strong></li><li><span>Boss</span><strong>野猪王 / 史莱姆领主 / 守誓骑士</strong></li><li><span>气力资源</span><strong>闪避与元素主动技共用</strong></li></ul></div></section>
-
-<section class="section" id="role"><div class="shell"><div class="section-head"><p class="eyebrow">负责内容</p><h2>设计负责与实现边界</h2></div><div class="grid-2"><article class="card"><h3>本人负责</h3><ul class="status-list"><li>游戏与战斗设计</li><li>元素机制设计</li><li>规则与伤害逻辑设计</li></ul></article><article class="card"><h3>原型实现</h3><p>本人主导项目，Cursor / AI 辅助代码实现、修改与调试。项目从 @timothyqiu 的《勇者传说》教程框架扩展，使用了购买的美术及第三方素材。</p></article></div></div></section>
-
-<section class="section case-section case-elements" id="case-elements"><div class="shell"><div class="case-header"><div class="case-number">01</div><div><p class="eyebrow">核心案例</p><h2>三元素定位与冰冻控制预算</h2><p class="lead">冰提供控制与安全，火利用已损生命完成收割，雷以当前生命爆发与易伤推动前段压血。冰冻的关键迭代，是让控制保留价值，但不持续剥夺敌人的行动权。</p></div></div>
-    <div class="decision-strip"><div><span>冰</span><strong>控制 / 安全</strong><p>冻结创造安全窗口，预算耗尽后进入 4.0s 临时免疫，免疫期以弱化碎裂保留输出。</p></div><div><span>火</span><strong>已损生命收割</strong><p>持续压血后，以已损生命收益强化低血收割。</p></div><div><span>雷</span><strong>当前生命爆发</strong><p>在目标血量较高时兑现爆发，并让后续伤害享受易伤。</p></div></div>
-    <p class="element-choice-note">焚尽为后续有效攻击准备爆发，霜环创造近身控制窗口，电击提供多目标的雷层压力。主动技与闪避共用气力，使输出与规避形成资源取舍。</p>
-    <div class="budget-evidence"><h3>保留控制价值，也让敌人恢复行动</h3><figure class="media-card budget-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/freeze_control_budget.mp4" data-clip="冻结与临时免疫" aria-label="播放冻结与临时免疫"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/freeze_control_budget.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>冻结与临时免疫</strong><span>连续冻结 → 临时免疫期间恢复行动 → 再次冻结</span></figcaption></figure></div>
-    <div class="media-grid media-grid-2 element-media"><figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/element_fire.mp4" data-clip="火元素 · 焚尽" aria-label="播放火元素 · 焚尽"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/element_fire.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>火元素 · 焚尽</strong><span>主动技准备 → 后续有效攻击触发爆发</span></figcaption></figure><figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/element_thunder.mp4" data-clip="雷元素 · 电击" aria-label="播放雷元素 · 电击"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/element_thunder.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>雷元素 · 电击</strong><span>空中施放 → 多目标雷层反馈 → 后续攻势</span></figcaption></figure></div>
+    </section><nav class="anchor-nav" aria-label="项目页目录"><div class="shell"><a href="#overview">项目概览</a><a href="#role">负责内容</a><a href="#case-elements">三元素</a><a href="#case-parry">格挡与处决</a><a href="#case-transform">怒气变身</a><a href="#supporting">成长与蓄力</a><a href="#boss">Boss 战</a></div><a class="jump-play" data-watch="blade" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/hero_gameplay.mp4" aria-label="播放《三相之刃》实机演示"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>播放演示</span></a></nav>
+<section class="section" id="overview"><div class="shell split"><div class="overview-copy"><p class="eyebrow">项目概览</p><h2>战斗系统</h2><p>闪避和元素主动技共用气力。敌人即将出手时，用霜环能暂时冻住它，但气力不够就没法再接闪避。</p></div><ul class="facts"><li><span>元素</span><strong>火 / 冰 / 雷</strong></li><li><span>成长</span><strong>元素 / 处决 / 变身</strong></li><li><span>Boss</span><strong>野猪王 / 史莱姆领主 / 守誓骑士</strong></li><li><span>气力</span><strong>闪避与元素主动技共用</strong></li></ul></div></section>
+<section class="section" id="role"><div class="shell"><div class="section-head"><p class="eyebrow">负责内容</p><h2>个人分工与素材来源</h2></div><div class="grid-2"><article class="card"><h3>设计</h3><ul class="status-list"><li>战斗与关卡玩法</li><li>元素效果与成长分支</li><li>伤害计算与数值调整</li></ul></article><article class="card"><h3>开发</h3><p>我基于 @timothyqiu 的《勇者传说》教程框架制作和调试原型。Cursor 辅助编程，美术使用购买的素材和其他第三方资源。</p></article></div></div></section>
+<section class="section case-section case-elements" id="case-elements"><div class="shell"><div class="case-header"><div class="case-number">01</div><div><p class="eyebrow">核心案例</p><h2>三种元素与冻结上限</h2><p class="lead">可以先用雷附加易伤，敌人残血后再切火。为了避免反复冰冻让敌人一直无法还手，我限制了累计冻结时间。</p></div></div>
+    <div class="decision-strip"><div><span>冰</span><strong>冻结</strong><p>默认 8 秒内最多冻结 5 秒。剩余不足 0.3 秒时，再次触发会直接进入免疫。</p></div><div><span>火</span><strong>燃烧与引爆</strong><p>引爆时按目标已损失的生命追加真实伤害。</p></div><div><span>雷</span><strong>静电与易伤</strong><p>按目标当前生命计算额外伤害，并施加易伤。</p></div></div>
+    <p class="element-choice-note">三个主动技中，焚尽在下一次有效命中时爆发，霜环冻结近身敌人，电击能同时给多个目标叠加雷元素。</p>
+    <div class="budget-evidence"><h3>连续冻结后的 4 秒免疫</h3><figure class="media-card budget-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/freeze_control_budget.mp4" data-clip="冰冻与碎裂" aria-label="播放冰冻与碎裂"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/freeze_control_budget.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>冰冻与碎裂</strong><span>免疫期间敌人可以行动，叠冰仍能触发伤害较低的碎裂。</span></figcaption></figure></div>
+    <div class="media-grid media-grid-2 element-media"><figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/element_fire.mp4" data-clip="火元素 · 焚尽" aria-label="播放火元素 · 焚尽"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/element_fire.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>火元素 · 焚尽</strong><span>施放焚尽后再命中敌人</span></figcaption></figure><figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/element_thunder.mp4" data-clip="雷元素 · 电击" aria-label="播放雷元素 · 电击"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/element_thunder.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>雷元素 · 电击</strong><span>在空中对多个敌人叠加雷元素</span></figcaption></figure></div>
     <div class="environment-evidence" id="element-environment">
-      <header class="mechanism-heading"><h3>用元素打开新的通路</h3><p>同一套元素规则，也用于改变地形、清除障碍与驱动机关。</p></header>
+      <header class="mechanism-heading"><h3>关卡中的元素机关</h3></header>
       <div class="media-grid media-grid-2 terrain-media">
-        <figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/terrain_water.mp4" data-clip="冰 × 水面" aria-label="播放冰 × 水面"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/terrain_water.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>冰 × 水面</strong><span>冻结水面，改变通行状态。</span></figcaption></figure>
-        <figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/terrain_fire_vine.mp4" data-clip="火 × 藤蔓" aria-label="播放火 × 藤蔓"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/terrain_fire_vine.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>火 × 藤蔓</strong><span>燃烧藤蔓障碍，打开通行空间。</span></figcaption></figure>
+        <figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/terrain_water.mp4" data-clip="冰 × 水面" aria-label="播放冰 × 水面"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/terrain_water.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>冰 × 水面</strong><span>冻结水面后可以通行。</span></figcaption></figure>
+        <figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/terrain_fire_vine.mp4" data-clip="火 × 藤蔓" aria-label="播放火 × 藤蔓"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/terrain_fire_vine.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>火 × 藤蔓</strong><span>烧掉挡路的藤蔓。</span></figcaption></figure>
       </div>
-      <figure class="media-card environment-feature"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/terrain_thunder_gate.mp4" data-clip="雷 × 供能柱与矿闸" aria-label="播放雷 × 供能柱与矿闸"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/terrain_thunder_gate.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>雷 × 供能柱与矿闸</strong><span>雷击供能柱 → 连线反馈 → 矿闸开启 → 通过通路</span></figcaption></figure>
-      <p class="mechanic-takeaway">元素选择不仅改变伤害方式，也决定玩家如何与关卡交互。</p>
+      <figure class="media-card environment-feature"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/terrain_thunder_gate.mp4" data-clip="雷 × 供能柱与矿闸" aria-label="播放雷 × 供能柱与矿闸"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/terrain_thunder_gate.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>雷 × 供能柱与矿闸</strong><span>用雷击中供能柱，接通线路打开矿闸。</span></figcaption></figure>
+
     </div>
   </div></section>
-
-<section class="section case-section case-parry" id="case-parry"><div class="shell"><div class="case-header"><div class="case-number">02</div><div><p class="eyebrow">核心案例</p><h2>精准格挡 → 处决</h2><p class="lead">看准敌人的起手再举盾，格挡成功后立刻按攻击。处决能恢复生命、叠加元素并积累怒气。</p></div></div><div class="feature-split"><figure class="media-card media-tall"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/parry_execute.mp4" data-clip="读招 → 精准格挡 → 处决" aria-label="播放读招 → 精准格挡 → 处决"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/parry_execute.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>读招 → 精准格挡 → 处决</strong><span>两次完整攻防转换，保留敌方起手、格挡成功与处决反馈。</span></figcaption></figure><div><ol class="parry-flow"><li><span>01</span><strong>0.3s 精准格挡</strong><small>成功时免伤，+15 怒气</small></li><li><span>02</span><strong>格挡成功 · 0.25s</strong><small>敌人眩晕，建立衔接</small></li><li><span>03</span><strong>处决输入 · 0.20s</strong><small>在输入窗口内确认反击</small></li><li><span>04</span><strong>处决</strong><small>4.0× / 4 层元素 / 20% 吸血 / +25 怒气</small></li></ol><aside class="callout"><h3>时间定义</h3><p><strong>格挡成功后共有两个阶段</strong>。格挡反馈占 0.25 秒，接下来的 0.2 秒可以输入处决。</p></aside></div></div></div></section>
-
-<section class="section case-section case-transform" id="case-transform"><div class="shell"><div class="case-header"><div class="case-number">03</div><div><p class="eyebrow">核心案例</p><h2>怒气变身与成长</h2><p class="lead">普通变身限制的是“还能持续多久”，变身精通则把问题改成“接下来的行动是否值得支付怒气”。</p></div></div><figure class="media-card transform-story-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/transform_mastery.mp4" data-clip="普通变身 → 成长解锁 → 变身精通" aria-label="播放普通变身 → 成长解锁 → 变身精通"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/transform_mastery.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>普通变身 → 成长解锁 → 变身精通</strong><span>在普通变身中解锁精通，观察行动消耗与元素切换。</span></figcaption></figure><div class="transform-rules"><article class="rule-block"><p class="eyebrow">普通变身</p><h3>时间预算（Time Budget）</h3><ul class="status-list"><li>满 100 怒气开启</li><li>基础约 10.0s 的限时爆发窗口</li><li>时间耗尽后退出</li><li>变身期间锁定当前元素</li></ul></article><article class="rule-block mastery-rule"><p class="eyebrow">变身精通</p><h3>行动预算（Action Budget）</h3><ul class="status-list"><li>不再依赖普通固定时限</li><li>可用怒气耗尽时退出</li><li>行动 / 格挡 / 受伤消耗怒气</li><li>战斗行为可产生怒气收入</li><li>变身中允许切换元素</li></ul></article></div><aside class="transform-conclusion"><strong>学会精通后，每次举盾都要花费怒气。玩家可以靠持续命中延长变身，也可能因为防守过久提前退出。</strong></aside></div></section>
-
-<section class="section supporting-section" id="supporting"><div class="shell"><div class="section-head supporting-head"><p class="eyebrow">辅助机制</p><h2>统御水晶、蓄力与处决精通</h2></div><div class="support-stack">
+<section class="section case-section case-parry" id="case-parry"><div class="shell"><div class="case-header"><div class="case-number">02</div><div><p class="eyebrow">核心案例</p><h2>精准格挡与处决</h2><p class="lead">精准格挡成功就能免伤。处决需另按攻击键，玩家也可以转身防守。</p></div></div><div class="feature-split"><figure class="media-card media-tall"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/parry_execute.mp4" data-clip="格挡反击实录" aria-label="播放格挡反击实录"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/parry_execute.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>格挡反击实录</strong><span>两次完整演示，从敌人起手到处决命中。</span></figcaption></figure><div><ol class="parry-flow"><li><span>01</span><strong>精准格挡 · 0.3 秒</strong><small>免伤并获得 15 点怒气</small></li><li><span>02</span><strong>格挡成功 · 0.25 秒</strong><small>敌人眩晕</small></li><li><span>03</span><strong>处决输入 · 0.2 秒</strong><small>按攻击键发动处决</small></li><li><span>04</span><strong>处决</strong><small>4 倍伤害、4 层元素、20% 吸血、25 点怒气</small></li></ol><aside class="callout"><h3>输入时机</h3><p><strong>格挡成功后的 0.45 秒内</strong>，前 0.25 秒播放格挡反馈，只有后 0.2 秒接受处决输入。</p></aside></div></div></div></section>
+<section class="section case-section case-transform" id="case-transform"><div class="shell"><div class="case-header"><div class="case-number">03</div><div><p class="eyebrow">核心案例</p><h2>怒气变身与变身精通</h2><p class="lead">解锁精通后，持续命中能延长变身，频繁举盾则会更快耗尽怒气。</p></div></div><figure class="media-card transform-story-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/transform_mastery.mp4" data-clip="变身中解锁精通" aria-label="播放变身中解锁精通"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/transform_mastery.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>变身中解锁精通</strong><span>注意怒气条的变化和解锁后的元素切换。</span></figcaption></figure><div class="transform-rules"><article class="rule-block"><p class="eyebrow">普通变身</p><h3>按时间结束</h3><ul class="status-list"><li>攒满 100 点怒气后开启</li><li>基础时长约 10 秒</li><li>期间不能切换元素</li></ul></article><article class="rule-block mastery-rule"><p class="eyebrow">变身精通</p><h3>怒气耗尽时结束</h3><ul class="status-list"><li>取消固定时限</li><li>行动、格挡和受伤都会消耗怒气</li><li>命中敌人可以恢复怒气</li><li>变身期间可切换元素</li></ul></article></div></div></section>
+<section class="section supporting-section" id="supporting"><div class="shell"><div class="section-head supporting-head"><p class="eyebrow">成长分支</p><h2>统御水晶、蓄力与处决精通</h2></div><div class="support-stack">
     <article class="support-module crystal-module">
-      <header class="support-module-header"><span class="support-index">01</span><div><h3>统御水晶</h3><p class="english-term">Dominion Crystals</p><p class="support-description">元素成长解锁后，元素效果生成水晶。保留用于承伤，或主动释放，满层释放时，进一步转为持续的元素领域。</p></div></header>
+      <header class="support-module-header"><span class="support-index">01</span><div><h3>统御水晶</h3><p class="support-description">解锁后，触发元素效果能获得水晶。水晶可以留着减伤，也可以主动释放，满层时会生成元素领域。</p></div></header>
       <div class="support-media-pair crystal-media-pair">
-        <figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/crystal_defense.mp4" data-clip="留存水晶以防御" aria-label="播放留存水晶以防御"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/crystal_defense.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>留存水晶以防御</strong><span>受击消耗水晶，抵减本次伤害。</span></figcaption></figure>
-        <figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/crystal_domain.mp4" data-clip="释放火、冰、雷领域" aria-label="播放释放火、冰、雷领域"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/crystal_domain.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>释放火、冰、雷领域</strong><span>三个独立实机示例，将水晶积累兑现为持续的元素作用窗口。</span></figcaption></figure>
+        <figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/crystal_defense.mp4" data-clip="水晶减伤" aria-label="播放水晶减伤"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/crystal_defense.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>水晶减伤</strong><span>受击时消耗水晶，抵消部分伤害。</span></figcaption></figure>
+        <figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/crystal_domain.mp4" data-clip="满层释放" aria-label="播放满层释放"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/crystal_domain.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>满层释放</strong><span>领域持续给范围内的敌人叠加对应元素。</span></figcaption></figure>
       </div>
       <dl class="domain-rules" aria-label="三元素领域的规则定位">
-        <div><dt>火领域</dt><dd>持续施加火元素，衔接燃烧与引爆。</dd></div>
-        <div><dt>冰领域</dt><dd>持续施加冰元素，控制仍受冰冻预算约束。</dd></div>
-        <div><dt>雷领域</dt><dd>持续施加雷元素，衔接易伤与静电爆发。</dd></div>
+        <div><dt>火领域</dt><dd>触发燃烧和引爆。</dd></div>
+        <div><dt>冰领域</dt><dd>冻结仍有时间上限。</dd></div>
+        <div><dt>雷领域</dt><dd>触发易伤和静电爆发。</dd></div>
       </dl>
-      <p class="mechanic-takeaway">要留着水晶抵挡下一次重击，还是立刻释放领域，争取一轮持续输出？</p>
-    </article>
-    <article class="support-module"><header class="support-module-header"><span class="support-index">02</span><div><h3>蓄力攻击</h3><p class="english-term">Charge Attack</p><p class="support-description">以站桩风险换取霸体、减伤、高倍率与元素层收益。两段蓄力提供不同的投入与回报。</p></div></header><div class="support-media-pair"><figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/charge_fire_1.mp4" data-clip="一段蓄力 · 达标与释放" aria-label="播放一段蓄力 · 达标与释放"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/charge_fire_1.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption>一段蓄力 · 达标与释放</figcaption></figure><figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/charge_fire_2.mp4" data-clip="二段蓄力 · 双段达标与剑气" aria-label="播放二段蓄力 · 双段达标与剑气"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/charge_fire_2.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption>二段蓄力 · 双段达标与剑气</figcaption></figure></div></article>
-    <article class="support-module"><header class="support-module-header"><span class="support-index">03</span><div><h3>处决精通</h3><p class="english-term">Execution Mastery</p><p class="support-description">处决不仅承担反击，也连接终结、成长与机会刷新。</p></div></header><div class="support-media-pair"><figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/execute_growth.mp4" data-clip="终焉斩击 → 击杀成长回流" aria-label="播放终焉斩击 → 击杀成长回流"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/execute_growth.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption>终焉斩击 → 击杀成长回流</figcaption></figure></div></article>
-  </div></div></section>
 
+    </article>
+    <article class="support-module"><header class="support-module-header"><span class="support-index">02</span><div><h3>蓄力攻击</h3><p class="support-description">蓄力时需要原地停留，期间有霸体和减伤。蓄力分两段，蓄得越久，伤害倍率和元素层数越高。</p></div></header><div class="support-media-pair"><figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/charge_fire_1.mp4" data-clip="一段蓄力释放" aria-label="播放一段蓄力释放"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/charge_fire_1.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption>一段蓄力释放</figcaption></figure><figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/charge_fire_2.mp4" data-clip="二段蓄力与剑气" aria-label="播放二段蓄力与剑气"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/charge_fire_2.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption>二段蓄力与剑气</figcaption></figure></div></article>
+    <article class="support-module"><header class="support-module-header"><span class="support-index">03</span><div><h3>处决精通</h3><p class="support-description">解锁终焉斩击后，处决会追加一次无视防御的斩击。处决主段或追加斩击击杀敌人，都能永久提高攻击力。</p></div></header><div class="support-media-pair"><figure class="support-media"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/execute_growth.mp4" data-clip="终焉斩击与击杀加攻" aria-label="播放终焉斩击与击杀加攻"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/execute_growth.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption>终焉斩击与击杀加攻</figcaption></figure></div></article>
+  </div></div></section>
 <section class="boss-chapter" id="boss" aria-labelledby="boss-title">
     <div class="shell encounter-bridge">
-      <header class="encounter-heading"><h2 id="altar-title">点亮三相祭坛，开启终局战</h2><p>在限时窗口内以火、冰、雷完成共鸣，完成召唤后进入 Boss 战斗。</p></header>
+      <header class="encounter-heading"><h2 id="altar-title">三相祭坛</h2><p>祭坛共鸣有时间限制。</p></header>
       <div class="encounter-layout">
-        <figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/triad_altar.mp4" data-clip="三元素命中 → 祭坛点亮 → 骑士入场" aria-label="播放三元素命中 → 祭坛点亮 → 骑士入场"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/triad_altar.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>三元素命中 → 祭坛点亮 → 骑士入场</strong><span>一段连续实机，保留元素切换、共鸣与召唤。</span></figcaption></figure>
+        <figure class="media-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/triad_altar.mp4" data-clip="三相共鸣" aria-label="播放三相共鸣"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/triad_altar.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>三相共鸣</strong><span>限时内点亮三种元素</span></figcaption></figure>
         <ol class="encounter-flow">
-          <li><strong>切换元素</strong><span>使用不同元素命中，逐一点亮祭坛。</span></li>
-          <li><strong>完成三相共鸣</strong><span>三种元素齐备，进入召唤引导。</span></li>
-          <li><strong>启动 Boss 遭遇</strong><span>守誓骑士入场，环境交互接入实战。</span></li>
+          <li><strong>切换元素</strong><span>用三种元素依次攻击祭坛。</span></li>
+          <li><strong>完成三相共鸣</strong><span>集齐三种元素后开始召唤。</span></li>
+          <li><strong>进入战斗</strong><span>守誓骑士登场。</span></li>
         </ol>
       </div>
-      <p class="mechanic-takeaway">元素切换不止服务输出，也成为终局开战前的一次操作检验。</p>
+
     </div>
-    <div class="boss-showcase"><div class="boss-showcase-backdrop" aria-hidden="true"></div><div class="boss-showcase-overlay" aria-hidden="true"></div><div class="shell boss-showcase-grid"><div class="boss-copy"><p class="eyebrow">Boss 战斗设计</p><h2 id="boss-title">守誓骑士</h2><p class="boss-description">守誓骑士会根据距离选择近战、闪现绕后或范围攻击。生命降到一半时，骑士移动得更快，玩家需要更频繁地调整位置。</p><ul class="tag-list boss-tags"><li>近战压迫</li><li>闪现绕后</li><li>范围预警</li><li>二阶段</li></ul></div><figure class="boss-video-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/knight_boss.mp4?v=20261022-mechanisms" data-clip="守誓骑士战斗演示" aria-label="播放守誓骑士战斗演示"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/knight_boss.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>守誓骑士战斗演示</strong><span>祭坛召唤后的完整战斗片段</span></figcaption></figure></div></div>
+    <div class="boss-showcase"><div class="boss-showcase-backdrop" aria-hidden="true"></div><div class="boss-showcase-overlay" aria-hidden="true"></div><div class="shell boss-showcase-grid"><div class="boss-copy"><p class="eyebrow">Boss 战</p><h2 id="boss-title">守誓骑士</h2><p class="boss-description">骑士按距离选择近战、闪现绕后或范围攻击。闪现时要及时转身格挡，看到范围预警则要离开攻击区。骑士生命降到 50% 后移速提高。</p><ul class="tag-list boss-tags"><li>近战</li><li>闪现绕后</li><li>范围预警</li><li>二阶段</li></ul></div><figure class="boss-video-card"><a class="clip" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/knight_boss.mp4?v=20261022-mechanisms" data-clip="守誓骑士战斗演示" aria-label="播放守誓骑士战斗演示"><img src="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/posters/knight_boss.jpg" loading="lazy" alt=""><span class="center-play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span></a><figcaption><strong>守誓骑士战斗演示</strong><span>祭坛召唤后的战斗实录</span></figcaption></figure></div></div>
   </section>
 <section class="other-works shell"><h2>其他游戏</h2><div><a href="project-tidewall.html"><img src="media/covers/tidewall-small.webp" alt="" width="820" height="372" loading="lazy"><div><small>合成塔防</small><strong>潮汐守线</strong></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="project-mist.html"><img src="media/covers/mist-small.webp" alt="" width="820" height="372" loading="lazy"><div><small>叙事解谜</small><strong>隐秘之旅</strong></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></section>
   </main>
@@ -125,7 +118,7 @@
           <div class="buffer" hidden aria-live="polite">正在加载视频…</div>
           <div class="play-error" hidden role="alert"><p>视频暂时无法播放</p><button class="cta" data-retry>重新加载</button><a class="text-link" target="_blank" rel="noopener">单独打开视频 <svg class="icon" aria-hidden="true"><use href="#i-ext"></use></svg></a></div>
         </div>
-        <aside><p class="chapter-head">精彩片段</p><div id="chapters" aria-label="跳转到指定片段"></div>
+        <aside><p class="chapter-head">视频章节</p><div id="chapters" aria-label="跳转到指定片段"></div>
           <div class="choices" aria-label="切换演示"><a class="movie-choice" data-watch="blade" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/hero_gameplay.mp4"><img loading="lazy" width="80" height="45" src="media/covers/blade-small.webp" alt=""><span>三相之刃</span></a><a class="movie-choice" data-watch="tidewall" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/demos/tidewall-0435.mp4"><img loading="lazy" width="80" height="45" src="media/covers/tidewall-small.webp" alt=""><span>潮汐守线</span></a><a class="movie-choice" data-watch="mist" href="https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/demos/mist-paper-boat.mp4"><img loading="lazy" width="80" height="45" src="media/covers/mist-small.webp" alt=""><span>隐秘之旅</span></a></div></aside>
       </div>
     </dialog>
@@ -136,7 +129,7 @@
     "english": "Triad Blade",
     "kind": "2D 横版动作",
     "engine": "Godot 4",
-    "text": "骑士在眼前消失，下一剑却从背后斩来。<br>转身格挡，抓住那 0.2 秒反手处决。",
+    "text": "以火、冰、雷为核心的横版动作游戏。战斗中可切换元素，精准格挡后接处决，攒满怒气后变身。",
     "page": "project-yongzhe.html",
     "src": "https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/hero_gameplay.mp4",
     "duration": "00:33",
@@ -168,7 +161,7 @@
     "english": "Tidewall",
     "kind": "合成塔防",
     "engine": "Unity 2D",
-    "text": "五名一星火法，能守住第十波吗？<br>忍住不合成，看五道紫焰交叉扫过海滩。",
+    "text": "参考《永远的蔚蓝星球》的塔防原型。局内随机召唤、合成与职业强化，局外搭配装备和图腾。",
     "page": "project-tidewall.html",
     "src": "https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/demos/tidewall-0435.mp4",
     "duration": "00:58",
@@ -191,7 +184,7 @@
       ],
       [
         31,
-        "火法 · 紫焰交叉"
+        "火法 · 交叉扫射"
       ],
       [
         36,
@@ -199,7 +192,7 @@
       ],
       [
         48,
-        "游侠 · 末波决战"
+        "游侠 · 第 10 波"
       ]
     ]
   },
@@ -208,7 +201,7 @@
     "english": "The Secret Journey",
     "kind": "叙事解谜",
     "engine": "Godot 4",
-    "text": "顾叔说，雾汀站只有一号站台。<br>可姐姐失踪那晚，末班车从二号站台开走了。",
+    "text": "一款用塔罗牌调查姐姐失踪案的叙事解谜游戏。玩家可以单独施牌，也可以组合两张牌寻找线索。",
     "page": "project-mist.html",
     "src": "https://alistair2567-portfolio.oss-cn-hangzhou.aliyuncs.com/media/demos/mist-paper-boat.mp4",
     "duration": "00:37",

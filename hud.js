@@ -11,7 +11,7 @@
   const resetSize = () => {
     dialog.classList.remove('is-actual');
     sizeButton.setAttribute('aria-pressed', 'false');
-    sizeButton.textContent = '原尺寸查看';
+    sizeButton.textContent = '原尺寸';
     stage.scrollTo(0, 0);
   };
   document.querySelectorAll('[data-hud-image]').forEach(link => {
@@ -31,7 +31,7 @@
   sizeButton.addEventListener('click', () => {
     const actual = dialog.classList.toggle('is-actual');
     sizeButton.setAttribute('aria-pressed', String(actual));
-    sizeButton.textContent = actual ? '适合屏幕' : '原尺寸查看';
+    sizeButton.textContent = actual ? '适合屏幕' : '原尺寸';
     stage.scrollTo(0, 0);
   });
   dialog.querySelector('[data-hud-close]').addEventListener('click', () => dialog.close());
