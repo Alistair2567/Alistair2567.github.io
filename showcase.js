@@ -61,7 +61,7 @@
       const key = keys.find(k => location.hash === '#' + k + '-project');
       if (key) {
         showGame(key);
-        if (scrollY > 1) $('#works').scrollIntoView();
+        $('#works').scrollIntoView();
       }
     };
     fromHash();
@@ -78,7 +78,7 @@
     }
     document.addEventListener('keydown', e => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || $('dialog[open]') ||
-          $('#works').getBoundingClientRect().bottom < innerHeight * .45 ||
+          $('#works').getBoundingClientRect().top > innerHeight * .55 || $('#works').getBoundingClientRect().bottom < innerHeight * .45 ||
           e.target.closest('.casebook,footer') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
       e.preventDefault();
       turn(e.key === 'ArrowRight' ? 1 : -1);
@@ -101,7 +101,7 @@
       motes.append(dot);
     }
     const updateNav = () => {
-      const view = $('#cases').getBoundingClientRect().top < innerHeight * .36 ? 'cases' : 'works';
+      const view = $('#works').getBoundingClientRect().top > innerHeight * .36 ? 'documents' : $('#cases').getBoundingClientRect().top < innerHeight * .36 ? 'cases' : 'works';
       for (const el of $$('[data-nav]')) {
         if (el.dataset.nav === view) el.setAttribute('aria-current', 'page');
         else el.removeAttribute('aria-current');
