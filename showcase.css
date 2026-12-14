@@ -538,3 +538,13 @@ dialog::backdrop{background:rgba(2,6,12,.89);backdrop-filter:blur(13px)}
 .paper p{font-size:13px;line-height:1.6}
 .subjects{margin:0}
 }
+
+main :is(h2,h3){text-wrap:balance;line-break:strict}
+#altar-title{scroll-margin-top:74px}
+@media(max-width:360px){
+.profile h1{font-size:25px;gap:9px}
+.profile h1 span{font-size:14px;letter-spacing:.03em;padding-left:9px}
+}
+
+.case-notes h3 span{max-width:100%}
+@media(max-width:500px){.theater>header h2{font-size:15px;white-space:normal;line-height:1.4}}

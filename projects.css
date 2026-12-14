@@ -224,3 +224,27 @@ body[data-page="hud"] .masthead,body[data-page="about"] .masthead{background:lin
   #contact{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.anchor-nav .shell{scroll-behavior:auto}}
+
+#boss{scroll-margin-top:64px}
+.steps,.parry-clock{font-size:15px;line-height:1.75;color:var(--accent);font-weight:600}
+.steps{padding:12px 16px;background:var(--paper);border-left:2px solid var(--accent);margin:14px 0 20px}
+.clues>div{display:flex;flex-direction:column}
+.clues .steps{margin-top:auto}
+.clues .text-link{align-self:flex-start}
+.more-scenes{margin-top:30px;padding-block:17px;border-block:1px solid var(--edge)}
+.more-scenes summary{cursor:pointer;color:var(--accent);font-weight:600}
+.boat-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,50px);margin-top:34px}
+.boat-steps h3{font-size:18px}
+.boat-steps>div{border-top:1px solid var(--edge);padding-top:18px}
+.boat-steps p{margin-bottom:0}
+.parry-clock{display:grid;grid-template-columns:5fr 4fr;gap:3px;margin:12px 0;text-align:center}
+.parry-clock>*{border-radius:4px;padding:8px 2px;background:#26384b;color:var(--ink)}
+.parry-clock strong{background:var(--sun);color:#211a0e}
+@media(max-width:920px){.boat-steps{grid-template-columns:1fr;gap:14px}}
+@media(max-width:760px){
+ .steps{font-size:14px;padding:10px}
+ .parry-clock{font-size:13px}
+ main :where(h2){font-size:clamp(21px,5.8vw,24px)}
+ .clues .steps{margin-bottom:12px}
+ .more-scenes summary{font-size:15px}
+}
