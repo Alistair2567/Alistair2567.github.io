@@ -30,7 +30,7 @@
 
   const stage = $('.stage');
   const tiles = $$('.reel-tile');
-  let shown = 'blade', hoverDelay;
+  let shown = keys[0], hoverDelay;
   function showGame(key) {
     clearTimeout(hoverDelay);
     if (!stage || !films[key] || key === shown) return;
