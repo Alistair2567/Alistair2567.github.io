@@ -548,3 +548,10 @@ main :is(h2,h3){text-wrap:balance;line-break:strict}
 
 .case-notes h3 span{max-width:100%}
 @media(max-width:500px){.theater>header h2{font-size:15px;white-space:normal;line-height:1.4}}
+.profile .home-ranks{font-size:clamp(13px,1vw,16px);line-height:1.7;color:#c1cdda;margin-top:2px;display:flex;flex-wrap:wrap;column-gap:1em}
+.profile .home-ranks span{white-space:nowrap}
+@media(max-width:600px){.profile .home-ranks{font-size:12px;column-gap:.5em;line-height:1.5}}
+@media(max-width:450px){
+  .anchor-nav.mist-nav .shell{gap:clamp(6px,calc(12vw - 32px),20px);padding-right:4px;mask-image:none;justify-content:space-between}
+  .anchor-nav.mist-nav .shell a{font-size:clamp(12px,3.6vw,14px)}
+}
