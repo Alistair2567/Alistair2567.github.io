@@ -200,7 +200,7 @@
     $('#film-name').textContent = name;
     film.setAttribute('aria-label',name + '实机演示');
     $('.film-detail').href = game?.page || '#';
-    film.poster = game ? 'media/covers/' + key + '-frame.webp' : $('img',link)?.src || '';
+    film.poster = game ? 'media/covers/' + key + '-frame.webp' + new URL(link.href).search : $('img',link)?.src || '';
     if (game) {
       for (const [sec,label] of game.chapters) {
         const b=document.createElement('button');
